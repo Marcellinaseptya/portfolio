@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Backend Developer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #dfd2bc;
+            --secondary-color: #c4b59e;
+            --accent-color: #8b7355;
+            --text-dark: #4a4a4a;
+            --text-light: #666;
+            --white: #ffffff;
+            --shadow: rgba(223, 210, 188, 0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #f5f2ed 0%, #e8dcc8 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding:  20px;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 20px var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 50px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="%23ffffff" opacity="0.1"/><circle cx="80" cy="80" r="1.5" fill="%23ffffff" opacity="0.1"/><circle cx="40" cy="70" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="90" cy="30" r="2.5" fill="%23ffffff" opacity="0.1"/></svg>');
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent-color), var(--secondary-color));
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-image img {
+            width: 200px; 
+            height: 200px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hero .tagline {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--accent-color);
+            border-color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--white);
+            border-color: var(--white);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border-color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--accent-color);
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--accent-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .skill-item {
+            background: var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--shadow);
+        }
+
+        .skill-item i {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .skill-item span {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Projects Section */
+        .projects {
+            background: linear-gradient(135deg, #f8f5f0 0%, #ede4d3 100%);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .project-image img {
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            display: block;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--accent-color);
+        }
+
+        .project-description {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-tag {
+            background: var(--primary-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--accent-color);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-link {
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .link-demo {
+            background: var(--accent-color);
+            color: var(--white);
+        }
+
+        .link-demo:hover {
+            background: var(--secondary-color);
+        }
+
+        .link-repo {
+            background: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+        }
+
+        .link-repo:hover {
+            background: var(--accent-color);
+            color: var(--white);
+        }
+
+        /* Achievements Section */
+        .achievements {
+            background: var(--white);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .achievement-card {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: rotate(45deg);
+        }
+
+        .achievement-card i {
+            font-size: 3rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .achievement-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-description {
+            color: rgba(255,255,255,0.9);
+            line-height: 1.6;
+        }
+
+        /* Activities Section */
+        .activities {
+            background: linear-gradient(135deg, #f8f5f0 0%, #ede4d3 100%);
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .activity-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 0;
+            box-shadow: 0 5px 25px var(--shadow);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .activity-icon {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .activity-icon i {
+            font-size: 2.5rem;
+            color: var(--white);
+        }
+
+        .activity-content {
+            padding: 1.5rem;
+        }
+
+        .activity-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .activity-period {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding: 0.3rem 0.8rem;
+            background: var(--primary-color);
+            border-radius: 15px;
+            display: inline-block;
+        }
+
+        .activity-description {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .activity-achievements {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .achievement-tag {
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+        }
+
+        .contact .section-title {
+            color: var(--white);
+        }
+
+        .contact .section-title::after {
+            background: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .contact-item i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-item a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animation for sections */
+        .section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">Portfolio Marcellina Septya Safira</div>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#projects">Projek</a></li>
+                <li><a href="#prestasi">Prestasi</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="profile-image">
+                <img src="pfp.jpg" alt="Foto Profil Marcellina Septya Safira">
+            </div>
+            <h1>Marcellina Septya Safira</h1>
+            <p class="tagline">Backend Developer & Business Enthusiast</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">Lihat Projek</a>
+                <a href="#contact" class="btn btn-secondary">Hubungi Saya</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+        <div class="container">
+            <h2 class="section-title">Tentang Saya</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Saya adalah siswa SMK Telkom Sidoarjo yang aktif dan berpengalaman dalam pengembangan web backend dan manajemen server. Saya tertarik untuk berkontribusi sebagai Back End Developer, dengan keahlian dalam membangun sistem yang efisien, terdokumentasi dengan baik, serta kolaboratif. Selain kemampuan teknis, saya juga aktif dalam organisasi, yang mengasah keterampilan public speaking, komunikasi, dan kepemimpinan. Pengalaman ini membuat saya terbiasa bekerja dalam tim, memimpin proyek, dan menyampaikan ide secara jelas dan meyakinkan.</p>
+                </div>
+                <div class="skills">
+                    <div class="skill-item">
+                        <i class="fab fa-laravel"></i>
+                        <span>Laravel</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fab fa-php"></i>
+                        <span>PHP</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-database"></i>
+                        <span>MySQL</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-code"></i>
+                        <span>RESTFul API</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fab fa-git"></i>
+                        <span>GIT</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fab fa-python"></i>
+                        <span>Python</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section projects">
+        <div class="container">
+            <h2 class="section-title">Projek Portofolio</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="skotrash.png" alt="skotrash">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Website Skotrash - Bank Sampah</h3>
+                        <p class="project-description">Saya berperan sebagai Project Manager dalam pengembangan Skotrash, sebuah sistem digital manajemen bank sampah berbasis web yang ditujukan untuk lingkungan sekolah SMK Telkom Sidoarjo. Proyek ini dibangun menggunakan PHP Native tanpa framework dan melibatkan tim kolaboratif untuk menyelesaikan pengembangan frontend dan backend.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">PHP</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">TeamWork</span>
+                            <span class="tech-tag">Git</span>
+                            <span class="tech-tag">Project Manager</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Rajindra12/skotrash2.0" class="project-link link-repo">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="bakelicious.png" alt="bakelicious">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Website Bakery - Bakelicious</h3>
+                        <p class="project-description">Bakelicious adalah website toko kue berbasis Laravel yang saya kembangkan sebagai proyek kolaboratif untuk menampilkan produk, mengelola pesanan, dan membangun komunitas pecinta baking. Website ini tidak hanya menjual kue, tetapi juga menyediakan ruang bagi pengguna untuk berbagi tips, trik, dan resep seputar dunia baking. Website ini bagian dari Ujian Kenaikan Level 2 (UKL).</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">PHP</span>
+                            <span class="tech-tag">LARAVEL</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">Teamwork</span>
+                            <span class="tech-tag">GIT</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Marcellinaseptya/Bakeliciouss.git" class="project-link link-repo">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="malang_spot.png" alt="bakelicious">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Website Malang Spot - Rekomendasi Wisata & Kuliner Kota Malang</h3>
+                        <p class="project-description">Saya mengembangkan sebuah website informasi dan rekomendasi tempat wisata serta kuliner khas Malang menggunakan PHP Native sebagai bagian dari Ujian Kenaikan Level 1 (UKL). Website ini membantu pengguna menemukan destinasi wisata dan pilihan kuliner berdasarkan kategori, lokasi, dan popularitas.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">PHP</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">UI / UX</span>
+                            <span class="tech-tag">GIT</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Marcellinaseptya/Progres-UKL.git" class="project-link link-repo">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="prestasi" class="section projects">
+        <div class="container">
+            <h2 class="section-title">Prestasi & Penghargaan</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="moyi.jpg" alt="moyi">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Juara 1 UI/UX Design Competition</h3>
+                        <p class="project-description">Meraih juara pertama dalam kompetisi UI/UX design tingkat nasional dengan membuat menciptakan aplikasi bernama ReOil, sebuah solusi digital untuk penyaluran limbah minyak jelantah.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Moklet Youth Innovators (MOYI)</span>
+                            <span class="tech-tag">SMK Telkom Malang</span>
+                            <span class="tech-tag">Juni 2025</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://new.smktelkom-sda.sch.id/desain-keren-ide-brilian-skomda-juara-ui-ux-guys🏆🤩/" class="project-link link-repo">Baca Selanjutnya!</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="adinusa.jpeg" alt="linux">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Sertifikasi Linux System Administrator</h3>
+                        <p class="project-description">Sertifikasi ini membekali saya dengan kemampuan mengelola dan mengoptimalkan server berbasis Linux, termasuk instalasi, konfigurasi, keamanan, dan monitoring sistem. Kompetensi ini sangat mendukung peran saya sebagai Back-End Developer, karena memastikan aplikasi server-side yang saya kembangkan berjalan stabil, aman, dan efisien di lingkungan produksi. Pemahaman mendalam tentang sistem operasi Linux juga membantu saya dalam deployment, manajemen database, serta integrasi layanan berbasis cloud.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">ADINUSA</span>
+                            <span class="tech-tag">Januari 2025</span>
+                        </div>
+                        <div class="project-links">
+                            <!-- <a href="https://github.com/Marcellinaseptya/Bakeliciouss.git" class="project-link link-repo">GitHub</a> -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="kompek.png" alt="kompek">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Semifinalis KOMPeK27</h3>
+                        <p class="project-description">Berhasil lolos hingga tahap semifinal dalam kompetisi perencanaan bisnis dengan mengusung produk buku gambar anak berbasis metode finger painting. Inovasi ini dirancang untuk mengembangkan kreativitas dan motorik halus anak dengan media yang interaktif dan edukatif. Dalam prosesnya, saya mengembangkan konsep produk, strategi pemasaran, serta analisis kelayakan bisnis, yang memperkuat keterampilan saya dalam perencanaan dan manajemen proyek kreatif.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">KOMPeK27</span>
+                            <span class="tech-tag">Universitas Indonesia</span>
+                            <span class="tech-tag">Desember 2024</span>
+                        </div>
+                        <div class="project-links">
+                            <!-- <a href="https://github.com/Marcellinaseptya/Progres-UKL.git" class="project-link link-repo">GitHub</a> -->
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="sobat.jpg" alt="bakelicious">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Juara Harapan 1 SOBAT COMPETITION 2024</h3>
+                        <p class="project-description">Berpartisipasi dalam SOBAT Competition dengan menciptakan Eco Clair, sebuah inovasi ramah lingkungan diintegrasi oleh sistem IoT yang dirancang untuk mengurangi polusi udara dalam ruangan dengan sistem filtrasi alami. Inovasi ini memadukan prinsip keberlanjutan dan teknologi sederhana agar mudah diterapkan oleh masyarakat. Melalui kompetisi ini, saya mengasah kemampuan riset, problem solving, dan presentasi ide kreatif di depan juri, sekaligus menguatkan komitmen saya terhadap pengembangan solusi berbasis green innovation.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">SOBAT COMPETITION 2024</span>
+                            <span class="tech-tag">PT. United Tractors Tbk</span>
+                            <span class="tech-tag">Oktober 2024</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://www.unitedtractors.com/cetak-generasi-muda-kompetitif-masuki-dunia-usaha-dan-industri-united-tractors-gelar-sobat-competition-2024/" class="project-link link-repo">Baca Selengkapnya!</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="uii.png" alt="bakelicious">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Semifinalis UI Innovation war</h3>
+                        <p class="project-description">Berpartisipasi dalam UI Innovation War, sebuah kompetisi inovasi yang mengasah kemampuan berpikir kreatif, kolaborasi tim, dan penyusunan ide berbasis teknologi. Melalui ajang ini, saya mendapatkan pengalaman berharga dalam mengikuti proses kompetisi, mulai dari pengembangan konsep, pembuatan presentasi, hingga penyampaian ide.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">UI Innovation War</span>
+                            <span class="tech-tag">Universitas Indonesia</span>
+                            <span class="tech-tag">Oktober 2024</span>
+                        </div>
+                        <div class="project-links">
+                            <!-- <a href="https://www.unitedtractors.com/cetak-generasi-muda-kompetitif-masuki-dunia-usaha-dan-industri-united-tractors-gelar-sobat-competition-2024/" class="project-link link-repo">Baca Selengkapnya!</a> -->
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="image.png" alt="bakelicious">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Pelatihan Cyber Security</h3>
+                        <p class="project-description">Berpartisipasi dalam pelatihan Cyber Security Awareness "Membangun Kesadaran Siber: Keamana Digital untuk Generasi Masa Depan".</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Telkom Indonesia</span>
+                            <span class="tech-tag">Juli 2024</span>
+                        </div>
+                        <div class="project-links">
+                            <!-- <a href="https://www.unitedtractors.com/cetak-generasi-muda-kompetitif-masuki-dunia-usaha-dan-industri-united-tractors-gelar-sobat-competition-2024/" class="project-link link-repo">Baca Selengkapnya!</a> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <h2 class="section-title">Hubungi Saya</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <a href="mailto:celinecey9@gmail.com">celinecey9@gmail.com</a>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fab fa-linkedin"></i>
+                    <h3>LinkedIn</h3>
+                    <a href="https://linkedin.com/in/marcellina-septya" target="_blank">linkedin.com/in/marcellina-septya</a>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fab fa-github"></i>
+                    <h3>GitHub</h3>
+                    <a href="https://github.com/Marcellinaseptya" target="_blank">github.com/Marcellinaseptya</a>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>WhatsApp</h3>
+                    <a href="https://wa.me/62895397130354" target="_blank">+62 8195-3971-30354</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Portfolio Marcellina Septya Safira.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = '#ffffff';
+                header.style.backdropFilter = 'none';
+            }
+        });
+
+        // Intersection Observer for section animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Add some interactive effects
+        document.querySelectorAll('.skill-item').forEach(skill => {
+            skill.addEventListener('mouseenter', () => {
+                skill.style.transform = 'translateY(-5px) scale(1.05)';
+            });
+            
+            skill.addEventListener('mouseleave', () => {
+                skill.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.hero::before');
+            const speed = scrolled * 0.5;
+            
+            if (parallax) {
+                parallax.style.transform = `translateY(${speed}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
